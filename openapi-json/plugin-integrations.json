@@ -1703,8 +1703,8 @@
         "type": "string",
         "description": "Resource type identifier.",
         "readOnly": true,
-        "example": "pluginIntegration",
         "x-client-original-const": "pluginIntegration",
+        "example": "pluginIntegration",
         "x-ms-enum": {
           "name": "PluginIntegrationTypeEnum",
           "modelAsString": false,
@@ -1759,8 +1759,8 @@
         "type": "string",
         "description": "Resource type identifier.",
         "readOnly": true,
-        "example": "pluginIntegrationConnection",
         "x-client-original-const": "pluginIntegrationConnection",
+        "example": "pluginIntegrationConnection",
         "x-ms-enum": {
           "name": "PluginIntegrationConnectionType",
           "modelAsString": false,

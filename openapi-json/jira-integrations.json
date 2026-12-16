@@ -602,8 +602,8 @@
         ],
         "type": "string",
         "description": "Resource type identifier.",
-        "example": "jiraIntegration",
         "x-client-original-const": "jiraIntegration",
+        "example": "jiraIntegration",
         "x-ms-enum": {
           "name": "JiraIntegrationType",
           "modelAsString": false,
@@ -644,8 +644,8 @@
         ],
         "type": "string",
         "description": "Resource type identifier.",
-        "example": "jiraIntegrationConnection",
         "x-client-original-const": "jiraIntegrationConnection",
+        "example": "jiraIntegrationConnection",
         "x-ms-enum": {
           "name": "JiraIntegrationConnectionType",
           "modelAsString": false,

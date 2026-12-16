@@ -808,8 +808,8 @@
         ],
         "type": "string",
         "description": "Resource type identifier",
-        "example": "member",
         "x-client-original-const": "member",
+        "example": "member",
         "x-ms-enum": {
           "name": "MemberType",
           "modelAsString": false,

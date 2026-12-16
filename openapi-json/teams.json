@@ -1243,8 +1243,8 @@
         ],
         "type": "string",
         "description": "Resource type identifier",
-        "example": "team",
         "x-client-original-const": "team",
+        "example": "team",
         "x-ms-enum": {
           "name": "TeamType",
           "modelAsString": false,

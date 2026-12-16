@@ -4238,8 +4238,8 @@
         "type": "object",
         "properties": {
           "type": {
-            "example": "textNote",
-            "$ref": "#/components/schemas/NoteTypeInput"
+            "$ref": "#/components/schemas/NoteTypeInput",
+            "example": "textNote"
           },
           "fields": {
             "$ref": "#/components/schemas/CreateNoteRequestDataFields"

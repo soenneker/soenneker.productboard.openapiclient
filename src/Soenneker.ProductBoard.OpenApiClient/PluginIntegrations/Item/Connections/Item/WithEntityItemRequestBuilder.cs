@@ -72,7 +72,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations.Item.Connectio
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the connection for a specific entity within a plugin integration.**Important**: if no connection exists for the entity, this endpoint returnsa connection with `state: initial` rather than a `404`. The `initial` stateindicates the entity has not yet been pushed to the third-party system.
+        /// Returns the connection for a specific entity within a plugin integration.**Important**: if no connection exists for the entity, this endpoint returnsa connection with `state: initial` rather than a `404`. The `initial` stateindicates the entity has not yet been pushed to the third-party system.If the entity was merged into another one, this endpoint answers with a `308`redirect to the connection of the entity it was merged into. Updating ordeleting the connection of a merged entity answers `404`.If it cannot be told right now whether the entity was merged, this endpointanswers `503`. Retry after the number of seconds in the `Retry-After` header.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.ProductBoard.OpenApiClient.Models.GetPluginIntegrationConnectionResponseResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -84,6 +84,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations.Item.Connectio
         /// <exception cref="global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse">When receiving a 408 status code</exception>
         /// <exception cref="global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.ProductBoard.OpenApiClient.Models.GetPluginIntegrationConnectionResponseResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -103,6 +104,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations.Item.Connectio
                 { "408", global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse.CreateFromDiscriminatorValue },
+                { "503", global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -169,7 +171,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations.Item.Connectio
             return requestInfo;
         }
         /// <summary>
-        /// Returns the connection for a specific entity within a plugin integration.**Important**: if no connection exists for the entity, this endpoint returnsa connection with `state: initial` rather than a `404`. The `initial` stateindicates the entity has not yet been pushed to the third-party system.
+        /// Returns the connection for a specific entity within a plugin integration.**Important**: if no connection exists for the entity, this endpoint returnsa connection with `state: initial` rather than a `404`. The `initial` stateindicates the entity has not yet been pushed to the third-party system.If the entity was merged into another one, this endpoint answers with a `308`redirect to the connection of the entity it was merged into. Updating ordeleting the connection of a merged entity answers `404`.If it cannot be told right now whether the entity was merged, this endpointanswers `503`. Retry after the number of seconds in the `Retry-After` header.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

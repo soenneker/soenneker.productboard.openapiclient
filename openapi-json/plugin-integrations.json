@@ -2,7 +2,7 @@
   "openapi": "3.1.2",
   "info": {
     "title": "Plugin Integrations",
-    "description": "Manages plugin integrations and their connections.\n\nA **plugin integration** defines how Productboard communicates with your system when\na user interacts with a push button on an entity. When the button is clicked, Productboard\nsends an **action notification** (POST) to your configured endpoint. Your endpoint responds\nwith a connection state, which controls how the button is rendered.\n\nA **plugin integration connection** represents the relationship between a Productboard\nentity and an entity in the third-party system for a given integration.\n\n**Probe verification**: on integration creation (and on update when enabled), Productboard\nsends a GET probe to your action URL to verify it is reachable. See the \u0060callbacks\u0060 section.\n\n**\u0060action\u0060 is write-only**: action configuration (including any \u0060headers.authorization\u0060\nsecret) is never returned in API responses.\n",
+    "description": "Manages plugin integrations and their connections.\n\nA **plugin integration** defines how Productboard communicates with your system when\na user interacts with a push button on an entity. When the button is clicked, Productboard\nsends an **action notification** (POST) to your configured endpoint. Your endpoint responds\nwith a connection state, which controls how the button is rendered.\n\nA **plugin integration connection** represents the relationship between a Productboard\nentity and an entity in the third-party system for a given integration.\n\n**\u0060action\u0060 is write-only**: action configuration (including any \u0060headers.authorization\u0060\nsecret) is never returned in API responses.\n",
     "contact": {
       "name": "Productboard Support",
       "url": "https://support.productboard.com",
@@ -27,7 +27,7 @@
           "plugin-integrations"
         ],
         "summary": "Create plugin integration",
-        "description": "Creates a new plugin integration. As part of creation, Productboard sends a\n**probe request** (GET) to your configured action URL to verify it is reachable\nand intends to receive action notifications. See the \u0060callbacks\u0060 section below.\n\nThe integration is created in the \u0060enabled\u0060 state by default. Set\n\u0060fields.integrationStatus\u0060 to \u0060disabled\u0060 to skip the probe (useful for staged setup).\n\n**\u0060action\u0060 is write-only**: the action configuration, including any\n\u0060headers.authorization\u0060 secret, is never returned in responses.\n",
+        "description": "Creates a new plugin integration. The integration is created in the \u0060enabled\u0060\nstate by default; set \u0060fields.integrationStatus\u0060 to \u0060disabled\u0060 for staged setup.\n\n**\u0060action\u0060 is write-only**: the action configuration, including any\n\u0060headers.authorization\u0060 secret, is never returned in responses.\n",
         "operationId": "CreatePluginIntegration",
         "requestBody": {
           "description": "Plugin integration to create.",
@@ -95,58 +95,6 @@
         "callbacks": {
           "actionCallback": {
             "{$request.body#/data/fields/action/url}": {
-              "get": {
-                "summary": "Action endpoint probe",
-                "description": "Sent during integration creation (and on PATCH when \u0060enabled\u0060 and \u0060action.url\u0060\nchanges) to verify your endpoint is reachable and intends to receive action\nnotifications.\n\n- Response must be \u0060200 OK\u0060 with \u0060Content-Type: text/plain\u0060\n- Response body must echo the \u0060validationToken\u0060 query parameter **exactly**\n- Timeout: **5 seconds**\n- TLS certificate must be valid and signed by a public authority\n- Failure immediately fails the create/update request with \u0060callback.probeFailed\u0060\n\nThis request is sent with \u0060Accept: text/plain\u0060.\n\n**Security**: set \u0060data.fields.action.headers.authorization\u0060 to have\nProductboard include it in every outgoing request to your endpoint.\n",
-                "operationId": "pluginIntegrationProbe",
-                "parameters": [
-                  {
-                    "name": "validationToken",
-                    "in": "query",
-                    "description": "Token to echo verbatim in the response body.",
-                    "required": true,
-                    "schema": {
-                      "type": "string",
-                      "example": "a-unique-token-for-this-request"
-                    }
-                  }
-                ],
-                "responses": {
-                  "200": {
-                    "description": "Echo the \u0060validationToken\u0060 value as plain text.",
-                    "content": {
-                      "text/plain": {
-                        "schema": {
-                          "type": "string",
-                          "example": "a-unique-token-for-this-request"
-                        }
-                      }
-                    }
-                  },
-                  "400": {
-                    "$ref": "#/components/responses/BadRequestResponse"
-                  },
-                  "401": {
-                    "$ref": "#/components/responses/UnauthorizedResponse"
-                  },
-                  "403": {
-                    "$ref": "#/components/responses/ForbiddenResponse"
-                  },
-                  "408": {
-                    "$ref": "#/components/responses/RequestTimeoutResponse"
-                  },
-                  "429": {
-                    "$ref": "#/components/responses/TooManyRequestsResponse"
-                  },
-                  "500": {
-                    "$ref": "#/components/responses/InternalServerErrorResponse"
-                  }
-                },
-                "security": [
-                  {},
-                  {}
-                ]
-              },
               "post": {
                 "summary": "Action notification",
                 "description": "Sent when a user clicks a plugin integration button in the Productboard UI.\n\n**Trigger types** (from \u0060data.trigger\u0060):\n- \u0060button.push\u0060 \u2014 user clicked to connect / push the entity\n- \u0060button.unlink\u0060 \u2014 user clicked to unlink the connected entity\n- \u0060button.dismiss\u0060 \u2014 user dismissed an error popup\n\nRespond with a \u0060ConnectionState\u0060 to indicate the outcome. This is equivalent\nto calling the Configure Connection endpoint with the same state.\n\n**Recommended behavior:**\n- \u0060button.push\u0060 \u2192 respond with \u0060connected\u0060, or \u0060progress\u0060 for async processing\n- \u0060button.unlink\u0060 \u2192 respond with \u0060initial\u0060 to reset the connection\n- \u0060button.dismiss\u0060 \u2192 respond with \u0060initial\u0060 to clear the error\n\n**Timeout: 5 seconds.** For async processing, respond with \u0060progress\u0060\nimmediately and update the connection later via the Configure Connection\nendpoint (\u0060data.links.connection\u0060 in the payload).\n\n**Security**: set \u0060data.fields.action.headers.authorization\u0060 to authenticate\nincoming requests from Productboard.\n",
@@ -363,7 +311,7 @@
           "plugin-integrations"
         ],
         "summary": "Update plugin integration",
-        "description": "Partially updates a plugin integration. Fields not included in the request preserve\ntheir current value.\n\nIf the integration is \u0060enabled\u0060 and \u0060fields.action.url\u0060 is updated, Productboard\nsends a new probe to verify the updated endpoint. No probe is sent when \u0060disabled\u0060.\n\n**\u0060action\u0060 is write-only**: never returned in responses.\n",
+        "description": "Partially updates a plugin integration. Fields not included in the request preserve\ntheir current value.\n\n**\u0060action\u0060 is write-only**: never returned in responses.\n",
         "operationId": "UpdatePluginIntegration",
         "parameters": [
           {
@@ -560,7 +508,7 @@
         "security": [
           {
             "BearerAuth": [
-              "plugin-integrations:read"
+              "plugin-integrations:connection:read"
             ]
           }
         ]
@@ -636,7 +584,7 @@
         "security": [
           {
             "BearerAuth": [
-              "plugin-integrations:read"
+              "plugin-integrations:connection:read"
             ]
           }
         ]
@@ -648,7 +596,7 @@
           "plugin-integration-connections"
         ],
         "summary": "Get plugin integration connection",
-        "description": "Returns the connection for a specific entity within a plugin integration.\n\n**Important**: if no connection exists for the entity, this endpoint returns\na connection with \u0060state: initial\u0060 rather than a \u0060404\u0060. The \u0060initial\u0060 state\nindicates the entity has not yet been pushed to the third-party system.\n",
+        "description": "Returns the connection for a specific entity within a plugin integration.\n\n**Important**: if no connection exists for the entity, this endpoint returns\na connection with \u0060state: initial\u0060 rather than a \u0060404\u0060. The \u0060initial\u0060 state\nindicates the entity has not yet been pushed to the third-party system.\n\nIf the entity was merged into another one, this endpoint answers with a \u0060308\u0060\nredirect to the connection of the entity it was merged into. Updating or\ndeleting the connection of a merged entity answers \u0060404\u0060.\n\nIf it cannot be told right now whether the entity was merged, this endpoint\nanswers \u0060503\u0060. Retry after the number of seconds in the \u0060Retry-After\u0060 header.\n",
         "operationId": "GetPluginIntegrationConnection",
         "parameters": [
           {
@@ -679,6 +627,10 @@
             "description": "Plugin integration connection details",
             "$ref": "#/components/responses/GetPluginIntegrationConnectionResponse"
           },
+          "308": {
+            "description": "The entity was merged into another one. Repeat the request at the URL in the \u0060Location\u0060 header.\n",
+            "$ref": "#/components/responses/PluginIntegrationConnectionRedirectResponse"
+          },
           "400": {
             "description": "Bad Request - Invalid input format or malformed request",
             "$ref": "#/components/responses/BadRequestResponse"
@@ -706,12 +658,16 @@
           "500": {
             "description": "Internal Server Error - An unexpected error occurred on the server, please retry or contact support",
             "$ref": "#/components/responses/InternalServerErrorResponse"
+          },
+          "503": {
+            "description": "Service Unavailable - The request cannot be completed right now, retry after the number of seconds in the \u0060Retry-After\u0060 header",
+            "$ref": "#/components/responses/ServiceUnavailableResponse"
           }
         },
         "security": [
           {
             "BearerAuth": [
-              "plugin-integrations:read"
+              "plugin-integrations:connection:read"
             ]
           }
         ]
@@ -792,7 +748,7 @@
         "security": [
           {
             "BearerAuth": [
-              "plugin-integrations:write"
+              "plugin-integrations:connection:write"
             ]
           }
         ]
@@ -868,7 +824,7 @@
         "security": [
           {
             "BearerAuth": [
-              "plugin-integrations:write"
+              "plugin-integrations:connection:write"
             ]
           }
         ]
@@ -976,7 +932,7 @@
             "$ref": "#/components/schemas/Action"
           }
         },
-        "description": "Domain attributes for partially updating a plugin integration. All fields are\noptional \u2014 fields not included preserve their current value.\n\nNote: \u0060action.headers.authorization\u0060 is write-only and never returned in responses.\nIf \u0060action\u0060 is updated while the integration is \u0060enabled\u0060, a new probe is sent.\n"
+        "description": "Domain attributes for partially updating a plugin integration. All fields are\noptional \u2014 fields not included preserve their current value.\n\nNote: \u0060action.headers.authorization\u0060 is write-only and never returned in responses.\n"
       },
       "PluginIntegrationResponseFields": {
         "required": [
@@ -1113,7 +1069,7 @@
             "$ref": "#/components/schemas/ActionVersion"
           },
           "headers": {
-            "description": "Custom headers included in every outgoing request from Productboard to your action\nendpoint \u2014 both the creation probe and all action notifications.\n",
+            "description": "Custom headers included in every outgoing action notification request from\nProductboard to your action endpoint.\n",
             "$ref": "#/components/schemas/ActionHeaders"
           }
         },
@@ -1130,7 +1086,7 @@
             "example": "Bearer my-action-secret"
           }
         },
-        "description": "Custom headers included in every outgoing request from Productboard to your action\nendpoint \u2014 both the creation probe and all action notifications.\n"
+        "description": "Custom headers included in every outgoing action notification request from\nProductboard to your action endpoint.\n"
       },
       "ActionPayload": {
         "required": [
@@ -1427,6 +1383,17 @@
         },
         "description": "Standard error response structure.\n"
       },
+      "ResourceLinks": {
+        "required": [
+          "self"
+        ],
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string"
+          }
+        }
+      },
       "PluginIntegrationCreateRequestBodyRequest": {
         "required": [
           "data"
@@ -1552,6 +1519,21 @@
           }
         }
       },
+      "PluginIntegrationConnectionRedirectResponseResponse": {
+        "required": [
+          "data",
+          "links"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PluginIntegrationConnectionRedirectResponseResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ResourceLinks"
+          }
+        }
+      },
       "PluginIntegrationConnectionUpdateStateResponseResponse": {
         "required": [
           "data"
@@ -1638,7 +1620,7 @@
         "type": "object",
         "properties": {
           "fields": {
-            "description": "Domain attributes for partially updating a plugin integration. All fields are\noptional \u2014 fields not included preserve their current value.\n\nNote: \u0060action.headers.authorization\u0060 is write-only and never returned in responses.\nIf \u0060action\u0060 is updated while the integration is \u0060enabled\u0060, a new probe is sent.\n",
+            "description": "Domain attributes for partially updating a plugin integration. All fields are\noptional \u2014 fields not included preserve their current value.\n\nNote: \u0060action.headers.authorization\u0060 is write-only and never returned in responses.\n",
             "$ref": "#/components/schemas/PluginIntegrationUpdateFields"
           }
         }
@@ -1662,6 +1644,21 @@
             "$ref": "#/components/schemas/ConnectionsSearchFilter"
           }
         }
+      },
+      "PluginIntegrationConnectionRedirectResponseResponseData": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "A universally unique identifier (UUID).\n",
+            "format": "uuid",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          }
+        },
+        "description": "The entity the requested one was merged into."
       },
       "ActionPayloadFeatureLinks": {
         "required": [
@@ -2216,6 +2213,33 @@
           }
         }
       },
+      "PluginIntegrationConnectionRedirectResponse": {
+        "description": "The entity was merged into another one. Repeat the request at the URL in the \u0060Location\u0060 header.\n",
+        "headers": {
+          "Location": {
+            "description": "URL of the connection of the entity the requested one was merged into.",
+            "schema": {
+              "type": "string",
+              "x-client-original-format": "uri"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PluginIntegrationConnectionRedirectResponseResponse"
+            },
+            "example": {
+              "data": {
+                "id": "b2b7c2b4-6f0e-4c0b-9b2a-0f6f3c1d2e3f"
+              },
+              "links": {
+                "self": "https://api.productboard.com/v2/plugin-integrations/00000000-0000-0000-0000-000000000001/connections/b2b7c2b4-6f0e-4c0b-9b2a-0f6f3c1d2e3f"
+              }
+            }
+          }
+        }
+      },
       "PluginIntegrationConnectionUpdateStateResponse": {
         "description": "Connection state set successfully",
         "content": {
@@ -2529,7 +2553,7 @@
                     {
                       "code": "validation.referenceNotFound",
                       "title": "Referenced resource not found",
-                      "detail": "The referenced resource could not be found or you do not have access to it.",
+                      "detail": "Referenced resource with ID \u00277a26ba09-db99-4041-8864-bcd16e8afc5e\u0027 was not found. It either does not exist or you do not have access to it.",
                       "source": {
                         "pointer": "/data/fields/id"
                       }
@@ -2557,7 +2581,7 @@
                     {
                       "code": "resource.notFound",
                       "title": "Resource not found",
-                      "detail": "The requested resource could not be found or you do not have permission to access it."
+                      "detail": "Resource with ID \u00273fa85f64-5717-4562-b3fc-2c963f66afa6\u0027 was not found. It either does not exist or you do not have access to it."
                     }
                   ]
                 }
@@ -2571,6 +2595,39 @@
                       "code": "route.notFound",
                       "title": "Route not found",
                       "detail": "The requested URL path does not match any defined API route. Please check the API documentation for valid endpoints."
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "ServiceUnavailableResponse": {
+        "description": "Service Unavailable - The request cannot be completed right now, retry after the number of seconds in the \u0060Retry-After\u0060 header",
+        "headers": {
+          "Retry-After": {
+            "description": "Number of seconds to wait before retrying the request.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "serviceUnavailable": {
+                "summary": "Service unavailable",
+                "value": {
+                  "id": "req-9234567890",
+                  "errors": [
+                    {
+                      "code": "service.unavailable",
+                      "title": "Service unavailable",
+                      "detail": "The connection could not be read right now. Retry after the number of seconds in the Retry-After header. If the problem persists, contact support with the error id."
                     }
                   ]
                 }
@@ -2706,7 +2763,7 @@
                 }
               },
               "newActionUrl": {
-                "summary": "Update action endpoint (triggers re-probe when enabled)",
+                "summary": "Update action endpoint",
                 "value": {
                   "data": {
                     "fields": {
@@ -3012,6 +3069,12 @@
         }
       },
       "description": "Represents the default, unconnected state. The push button shows the integration\u0027s\n\u0060initialState.label\u0060. Setting a connection to \u0060initial\u0060 via Configure Connection\nis equivalent to deleting it.\n"
+    },
+    "Uuid": {
+      "type": "string",
+      "description": "A universally unique identifier (UUID).\n",
+      "format": "uuid",
+      "example": "123e4567-e89b-12d3-a456-426614174000"
     },
     "ExamplePayload": {
       "type": "object",

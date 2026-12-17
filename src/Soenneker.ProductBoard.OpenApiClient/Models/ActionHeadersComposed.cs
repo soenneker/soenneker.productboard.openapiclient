@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.ProductBoard.OpenApiClient.Models
 {
     /// <summary>
-    /// Custom headers included in every outgoing request from Productboard to your actionendpoint — both the creation probe and all action notifications.
+    /// Custom headers included in every outgoing action notification request fromProductboard to your action endpoint.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ActionHeadersComposed : IAdditionalDataHolder, IParsable

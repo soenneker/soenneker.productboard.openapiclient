@@ -115,7 +115,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations.Item
             return await RequestAdapter.SendAsync<global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationResponseResponse>(requestInfo, global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationResponseResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Partially updates a plugin integration. Fields not included in the request preservetheir current value.If the integration is `enabled` and `fields.action.url` is updated, Productboardsends a new probe to verify the updated endpoint. No probe is sent when `disabled`.**`action` is write-only**: never returned in responses.
+        /// Partially updates a plugin integration. Fields not included in the request preservetheir current value.**`action` is write-only**: never returned in responses.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationPatchResponseResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -194,7 +194,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations.Item
             return requestInfo;
         }
         /// <summary>
-        /// Partially updates a plugin integration. Fields not included in the request preservetheir current value.If the integration is `enabled` and `fields.action.url` is updated, Productboardsends a new probe to verify the updated endpoint. No probe is sent when `disabled`.**`action` is write-only**: never returned in responses.
+        /// Partially updates a plugin integration. Fields not included in the request preservetheir current value.**`action` is write-only**: never returned in responses.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

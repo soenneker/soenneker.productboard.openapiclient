@@ -82,7 +82,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations
             return await RequestAdapter.SendAsync<global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsListResponseResponse>(requestInfo, global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationsListResponseResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new plugin integration. As part of creation, Productboard sends a**probe request** (GET) to your configured action URL to verify it is reachableand intends to receive action notifications. See the `callbacks` section below.The integration is created in the `enabled` state by default. Set`fields.integrationStatus` to `disabled` to skip the probe (useful for staged setup).**`action` is write-only**: the action configuration, including any`headers.authorization` secret, is never returned in responses.
+        /// Creates a new plugin integration. The integration is created in the `enabled`state by default; set `fields.integrationStatus` to `disabled` for staged setup.**`action` is write-only**: the action configuration, including any`headers.authorization` secret, is never returned in responses.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.ProductBoard.OpenApiClient.Models.PluginIntegrationCreateResponseResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -140,7 +140,7 @@ namespace Soenneker.ProductBoard.OpenApiClient.PluginIntegrations
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new plugin integration. As part of creation, Productboard sends a**probe request** (GET) to your configured action URL to verify it is reachableand intends to receive action notifications. See the `callbacks` section below.The integration is created in the `enabled` state by default. Set`fields.integrationStatus` to `disabled` to skip the probe (useful for staged setup).**`action` is write-only**: the action configuration, including any`headers.authorization` secret, is never returned in responses.
+        /// Creates a new plugin integration. The integration is created in the `enabled`state by default; set `fields.integrationStatus` to `disabled` for staged setup.**`action` is write-only**: the action configuration, including any`headers.authorization` secret, is never returned in responses.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
